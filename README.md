@@ -5,8 +5,8 @@ Static, mobile-first Thai tarot MVP. Node.js 22+, no runtime packages, database,
 ## Run
 
 ```sh
-npm test
 npm run build
+npm test
 npm run dev
 ```
 
