@@ -1,1 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#201825"/><circle cx="600" cy="260" r="170" fill="none" stroke="#6e576b"/><path d="M650 140A120 120 0 1 0 710 340 120 120 0 0 1 650 140" fill="#d9bd8c"/><text x="600" y="510" text-anchor="middle" fill="#d9bd8c" font-size="55" font-family="Georgia" letter-spacing="16">MOONORA</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="sky" cx="30%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#5c3488"/>
+      <stop offset=".55" stop-color="#241238"/>
+      <stop offset="1" stop-color="#0d0816"/>
+    </radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6dc"/>
+      <stop offset=".5" stop-color="#f0d59a"/>
+      <stop offset="1" stop-color="#b8883e"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="40%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#6d429e"/>
+      <stop offset="1" stop-color="#1a0d2c"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <g fill="#f3ddb0">
+    <circle cx="90" cy="80" r="1.6" opacity=".8"/>
+    <circle cx="180" cy="150" r="1.2" opacity=".55"/>
+    <circle cx="1040" cy="90" r="1.8" opacity=".75"/>
+    <circle cx="1120" cy="200" r="1.2" opacity=".5"/>
+    <circle cx="980" cy="520" r="1.4" opacity=".6"/>
+    <circle cx="160" cy="500" r="1.3" opacity=".45"/>
+    <circle cx="700" cy="70" r="1.2" opacity=".5"/>
+  </g>
+  <g transform="translate(250 315)">
+    <rect x="-78" y="-118" width="132" height="210" rx="14" transform="rotate(-14)" fill="#2a1844" stroke="url(#g)" stroke-width="3"/>
+    <rect x="-28" y="-124" width="132" height="210" rx="14" transform="rotate(10)" fill="#3a2260" stroke="url(#g)" stroke-width="3"/>
+    <circle r="132" fill="url(#orb)" stroke="url(#g)" stroke-width="3"/>
+    <circle r="112" fill="none" stroke="#f3ddb0" stroke-opacity=".28" stroke-dasharray="2 7" stroke-width="2"/>
+    <path d="M28-78a92 92 0 1 0 52 156A74 74 0 0 1 28-78z" fill="url(#g)"/>
+    <path d="M78-96l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#fff8e6"/>
+  </g>
+  <text x="500" y="250" fill="#f3ddb0" font-family="Georgia, serif" font-size="28" letter-spacing="10">TAROT · ASTROLOGY</text>
+  <text x="500" y="340" fill="#fff6e4" font-family="Georgia, serif" font-size="92" letter-spacing="8">MOONORA</text>
+  <text x="500" y="410" fill="#f0d59a" font-family="Thonburi, 'Noto Serif Thai', serif" font-size="42">ไพ่บอกใจ</text>
+  <rect x="500" y="440" width="150" height="2" fill="#f3ddb0" opacity=".7"/>
+  <text x="500" y="490" fill="#e6d4ee" font-family="Thonburi, 'Noto Sans Thai', sans-serif" font-size="28">เปิดไพ่ทาโรต์ · ดวงวันเกิด · สีมงคล</text>
+</svg>

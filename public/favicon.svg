@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#201825"/><path d="M68 17A34 34 0 1 0 83 72 34 34 0 0 1 68 17Z" fill="#d9bd8c"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="bg" cx="38%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#6a3d9a"/>
+      <stop offset="55%" stop-color="#2a1544"/>
+      <stop offset="1" stop-color="#100818"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6dc"/>
+      <stop offset=".45" stop-color="#f0d59a"/>
+      <stop offset="1" stop-color="#b8883e"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" fill="url(#bg)"/>
+  <circle cx="50" cy="50" r="40" fill="none" stroke="#f3ddb0" stroke-opacity=".28" stroke-width="1.4"/>
+  <circle cx="50" cy="50" r="34" fill="none" stroke="#f3ddb0" stroke-opacity=".16" stroke-dasharray="1.2 3.4" stroke-width=".8"/>
+  <path d="M58 24a26 26 0 1 0 16 44 20.5 20.5 0 0 1-16-44z" fill="url(#gold)"/>
+  <path d="M72 16.5l2 4.4 4.4 2-4.4 2-2 4.4-2-4.4-4.4-2 4.4-2z" fill="#fff8e6"/>
+  <circle cx="28" cy="30" r="1.3" fill="#f3ddb0"/>
+  <circle cx="24" cy="68" r="1" fill="#f3ddb0" opacity=".7"/>
+  <circle cx="74" cy="74" r="1.1" fill="#f3ddb0" opacity=".8"/>
+</svg>
