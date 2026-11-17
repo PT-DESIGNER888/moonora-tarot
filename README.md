@@ -26,7 +26,7 @@ Analytics-ready: listen for `moonora:analytics` browser events (`reading_started
 
 ## Content and assets
 
-Card meanings are original Thai editorial text based on common tarot symbolism, not personalized AI output. Upright cards only. Card visuals are original CSS/SVG celestial motifs, not 78 licensed illustrative paintings. The referenced chat returned no image attachments, so the implementation follows its written purple/black/pale-gold brief. MOONORA is a provisional brand; trademark/domain clearance has not been performed.
+Card meanings are original Thai editorial text based on common tarot symbolism, not personalized AI output. Upright cards only. Card faces are CSS/SVG celestial motifs, not 78 licensed illustrative paintings. The hero scene (`terrace.webp`), its looping cat video (`cat-loop.mp4`, first and last frame identical) and the card back (`card-back.jpg`) are AI-generated for this project. The referenced chat returned no image attachments, so the implementation follows its written purple/black/pale-gold brief. MOONORA is a provisional brand; trademark/domain clearance has not been performed.
 
 ## Accessibility
 
