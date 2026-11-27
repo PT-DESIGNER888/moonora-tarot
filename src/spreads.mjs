@@ -35,14 +35,14 @@ const rankThemes={1:'จุดเริ่มต้นใหม่',2:'การ
 export function summarize(cards,spreadId,topic='daily',now=new Date()){
 const positions=positionsFor(spreadId,now),n=cards.length,score=cards.reduce((a,c)=>a+tone(c),0)/n;
 const paragraphs=[];
-paragraphs.push(score>.3?'พลังงานโดยรวมของการเปิดครั้งนี้ค่อนข้างเปิดทางและเป็นมิตร เป็นจังหวะที่ลงมือกับสิ่งที่ตั้งใจได้':score<-.3?'การเปิดครั้งนี้มีเรื่องให้ทบทวนและดูแลใจมากกว่าปกติ ไม่ได้แปลว่าเรื่องร้ายจะเกิด แต่เป็นสัญญาณให้ชะลอและเลือกอย่างรอบคอบ':'พลังงานโดยรวมผสมกัน มีทั้งโอกาสและบทเรียน สิ่งที่ตัดสินผลมากที่สุดคือวิธีที่คุณตอบสนอง');
+paragraphs.push(score>.3?'ไพ่ชุดนี้ไปทางบวก เรื่องที่ชัดอยู่แล้วลงมือได้':score<-.3?'ไพ่ชุดนี้ให้ชะลอ ดูให้ชัดก่อนตัดสิน':'มีทั้งเรื่องที่ไปต่อได้ และเรื่องที่ควรระวัง');
 const majors=cards.filter(c=>c.suit==='Major Arcana').length;
-if(n>1&&majors/n>=.4)paragraphs.push(`มีไพ่ชุดใหญ่ถึง ${majors} จาก ${n} ใบ เรื่องนี้จึงมีน้ำหนักระดับบทเรียนชีวิต ไม่ใช่แค่เรื่องเฉพาะหน้า`);
-else if(n>=5&&majors===0)paragraphs.push('ไม่มีไพ่ชุดใหญ่เลย เรื่องนี้อยู่ในมือคุณเกือบทั้งหมด ปรับได้ด้วยการตัดสินใจในชีวิตประจำวัน');
-if(n>=3){const counts=Object.keys(elements).map(s=>[s,cards.filter(c=>c.suit===s).length]).sort((a,b)=>b[1]-a[1]);const [top,topN]=counts[0];if(topN>=2&&topN>counts[1][1])paragraphs.push(`ธาตุ${elements[top][0]}เด่นที่สุด (${topN} ใบ) พลังงานหลักจึงอยู่ที่${elements[top][1]}`);const missing=counts.filter(([,k])=>k===0).map(([s])=>elements[s][0]);if(n>=7&&missing.length&&missing.length<4)paragraphs.push(`ยังไม่มีธาตุ${missing.join(' ธาตุ')} อาจเป็นด้านที่ควรเติมให้ชีวิตสมดุลขึ้น`);
+if(n>1&&majors/n>=.4)paragraphs.push(`มีไพ่ใหญ่ ${majors} จาก ${n} ใบ เรื่องนี้ไม่เล็ก`);
+else if(n>=5&&majors===0)paragraphs.push('ไม่มีไพ่ใหญ่ เรื่องนี้อยู่ที่การตัดสินใจประจำวัน');
+if(n>=3){const counts=Object.keys(elements).map(s=>[s,cards.filter(c=>c.suit===s).length]).sort((a,b)=>b[1]-a[1]);const [top,topN]=counts[0];if(topN>=2&&topN>counts[1][1])paragraphs.push(`ไพ่${elements[top][0]}เยอะสุด ${topN} ใบ เลยเกี่ยวกับ${elements[top][1]}`);const missing=counts.filter(([,k])=>k===0).map(([s])=>elements[s][0]);if(n>=7&&missing.length&&missing.length<4)paragraphs.push(`ชุดนี้ยังไม่มีไพ่${missing.join(' และ')}`);
 const ranks={};cards.filter(c=>c.suit!=='Major Arcana').forEach(c=>ranks[c.number]=(ranks[c.number]||0)+1);const repeated=Object.entries(ranks).filter(([,k])=>k>=2).map(([r,k])=>`${rankThemes[r]} (${k} ใบ)`);if(repeated.length)paragraphs.push(`เลขไพ่ที่ซ้ำกันชี้ธีมเรื่อง${repeated.join(' และ')}`);
-paragraphs.push(cards[0].keyword===cards[n-1].keyword?`ต้นเรื่องและปลายทางวนกลับมาที่${cards[0].keyword} เป็นบทเรียนที่ชีวิตอยากให้คุณเข้าใจให้ลึกขึ้น`:`เรื่องราวเริ่มจาก${cards[0].keyword} แล้วไปจบที่${cards[n-1].keyword}`);}
+paragraphs.push(cards[0].keyword===cards[n-1].keyword?`ต้นและท้ายวนที่${cards[0].keyword}`:`เริ่มที่${cards[0].keyword} จบที่${cards[n-1].keyword}`);}
 const marked=cards.map((c,i)=>({c,i,t:tone(c)}));const skip=spreadId==='year'?1:0;
 const bright=marked.filter(m=>m.t>0&&m.i>=skip).map(m=>positions[m.i]),careful=marked.filter(m=>m.t<0&&m.i>=skip).map(m=>positions[m.i]);
 const adviceIndex=spreadId==='celtic'?6:spreadId==='year'?0:n-1;
-return {headline:n===1?cards[0].keyword:score>.3?'ทางเปิด ใจพร้อม':score<-.3?'ช่วงทบทวน ค่อย ๆ เดิน':'มีทั้งโอกาสและบทเรียน',paragraphs,bright:n>=5?bright:[],careful:n>=5?careful:[],keywords:[...new Set(cards.map(c=>c.keyword))],advice:cards[adviceIndex].advice,positions};}
+return {headline:n===1?cards[0].keyword:score>.3?'ไปต่อได้':score<-.3?'ชะลอก่อน':'มีทั้งดีและต้องระวัง',paragraphs,bright:n>=5?bright:[],careful:n>=5?careful:[],keywords:[...new Set(cards.map(c=>c.keyword))],advice:cards[adviceIndex].advice,positions};}
